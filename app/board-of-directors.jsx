@@ -65,7 +65,7 @@ export default function BoardOfDirectors({ directors }) {
               hidden={active !== index}
               tabIndex={0}
             >
-              <div className="board-profile-copy">
+              <div>
                 <h4>{director.name}</h4>
                 <p>{director.bio}</p>
               </div>

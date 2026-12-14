@@ -159,7 +159,6 @@ fieldset:disabled .submit-button { opacity: .68; cursor: default; }
   box-shadow: 0 0 0 25px #ecf0f1, 0 0 0 26px #d6dfe3, 0 0 0 51px #ecf0f1, 0 0 0 52px #d6dfe3;
   pointer-events: none;
 }
-.board-profile-copy::before { content: ""; display: block; width: 25px; height: 2px; margin-bottom: 17px; background: var(--accent); }
 .board-profile h4 { margin: 0 0 10px; font: 400 clamp(36px, 4.6vw, 64px)/.95 var(--serif); letter-spacing: -.017em; }
 .board-profile p { max-width: 42ch; color: var(--muted); font-size: 15px; line-height: 1.72; }
 .board-mobile-roster { display: none; }
