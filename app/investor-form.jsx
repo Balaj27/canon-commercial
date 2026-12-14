@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, FileText } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const endpoint = process.env.NEXT_PUBLIC_INVESTOR_FORM_ENDPOINT;
 
@@ -61,10 +61,7 @@ export default function InvestorForm() {
 
   return (
     <section className="investor-card" id="investor-access" aria-labelledby="investor-title">
-      <div className="investor-heading">
-        <span className="form-icon"><FileText size={21} strokeWidth={1.65} aria-hidden="true" /></span>
-        <h2 id="investor-title">Cannon Commercial Investor Materials Access</h2>
-      </div>
+      <h2 id="investor-title" className="investor-heading">Cannon Commercial Investor Materials Access</h2>
       <p className="form-intro">Complete the form below to request investor materials.</p>
 
       <form onSubmit={handleSubmit} method="post" aria-busy={submitting}>

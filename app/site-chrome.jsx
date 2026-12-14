@@ -17,6 +17,7 @@ function Navigation({ home, footer = false }) {
     <nav aria-label={footer ? "Footer navigation" : "Main navigation"}>
       <a href={`${prefix}#leadership`}>Leadership</a>
       <a href={`${prefix}#about`}>About</a>
+      <a href={`${prefix}#newsroom`}>Newsroom</a>
       <a className={footer ? undefined : "nav-button"} href={`${prefix}#investor-access`}>
         Investor Access <ArrowUpRight size={15} aria-hidden="true" />
       </a>

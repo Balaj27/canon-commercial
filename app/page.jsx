@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowDown, ArrowRight, Building2, Compass, MapPin, UsersRound } from "lucide-react";
 import BoardOfDirectors from "./board-of-directors";
 import InvestorForm from "./investor-form";
+import Newsroom from "./newsroom";
 import { SiteFooter, SiteHeader } from "./site-chrome";
 
 const executives = [
@@ -22,9 +23,9 @@ const executives = [
 ];
 
 const directors = [
-  { name: "Daniel Ron", bio: "Co-founder and managing partner of Scarlet Capital, with investment and asset management experience at Starwood Capital Group." },
   { name: "Nadeem Abassi", bio: "Co-owner of Aria Developers, with roughly 30 years in business and real estate. He leads the firm’s financing and capital activities." },
   { name: "Aaslam Nazarali", bio: "Co-owner of Aria Developers and co-founder of Graywood Properties. He oversees property operations and financial performance." },
+  { name: "Daniel Ron", bio: "Co-founder and managing partner of Scarlet Capital, with investment and asset management experience at Starwood Capital Group." },
   { name: "Clifton “Cappy” Payne", bio: "Texas community banker and certified public accountant who spent 40 years with Guaranty Bank & Trust and Guaranty Bancshares." },
   { name: "Christin Chandler", bio: "Houston entrepreneur and founder of Stratos Legal. She co-founded Stratos Title, where she oversees operations and business development." },
   { name: "Tony Hernandez", bio: "President and CEO of Amistad Bank, where he oversees business development, credit administration and mortgage operations." },
@@ -107,6 +108,7 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <Newsroom />
       </main>
 
       <SiteFooter home />
