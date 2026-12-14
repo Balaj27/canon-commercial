@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 
 export default function BoardOfDirectors({ directors }) {
   const id = useId();
@@ -72,6 +72,17 @@ export default function BoardOfDirectors({ directors }) {
             </div>
           ))}
         </div>
+      </div>
+      <div className="board-roster board-mobile-roster">
+        {directors.map((director) => (
+          <details key={director.name} name={`${id}-mobile-directors`}>
+            <summary>
+              {director.name}
+              <ChevronDown size={17} strokeWidth={1.7} aria-hidden="true" />
+            </summary>
+            <p>{director.bio}</p>
+          </details>
+        ))}
       </div>
     </section>
   );

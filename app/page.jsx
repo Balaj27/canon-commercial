@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown, ArrowRight, Building2, Compass, MapPin, UsersRound } from "lucide-react";
+import { ArrowRight, Building2, Compass, MapPin, UsersRound } from "lucide-react";
 import BoardOfDirectors from "./board-of-directors";
 import InvestorForm from "./investor-form";
 import Newsroom from "./newsroom";
@@ -50,7 +50,6 @@ export default function Home() {
               <p className="eyebrow">Texas commercial banking</p>
               <h1 id="hero-title">A sharper focus.<br /><em>A stronger bank.</em></h1>
               <p className="hero-description">Local decisions, disciplined execution and a banking team built around Texas businesses.</p>
-              <a href="#leadership" className="hero-link"><span><ArrowDown size={17} aria-hidden="true" /></span> Meet the leadership</a>
             </div>
             <InvestorForm />
           </div>
@@ -63,6 +62,27 @@ export default function Home() {
             <span><MapPin size={17} aria-hidden="true" /> Del Rio, Texas</span>
           </div>
         </div>
+
+        <section id="about" className="about section-space" aria-labelledby="about-title">
+          <div className="container about-inner">
+            <div className="about-visual">
+              <Image src="/commercial-architecture.webp" alt="" fill sizes="(max-width: 780px) 100vw, 40vw" />
+            </div>
+            <div className="section-heading about-copy">
+              <p className="eyebrow">About Canon Commercial</p>
+              <h2 id="about-title">Commercial banking.<br /><em>Closer to home.</em></h2>
+              <p>Our plan is to build on Amistad Bank’s Texas community banking roots and develop a commercial bank serving businesses in Houston and Del Rio.</p>
+              <ul className="priorities">
+                {priorities.map(({ icon: Icon, title, text }) => (
+                  <li key={title}>
+                    <span className="priority-icon"><Icon size={20} strokeWidth={1.7} aria-hidden="true" /></span>
+                    <div><h3>{title}</h3><p>{text}</p></div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
 
         <section id="leadership" className="leadership section-space" aria-labelledby="leadership-title">
           <div className="container">
@@ -85,27 +105,6 @@ export default function Home() {
               ))}
             </div>
             <BoardOfDirectors directors={directors} />
-          </div>
-        </section>
-
-        <section id="about" className="about section-space" aria-labelledby="about-title">
-          <div className="container about-inner">
-            <div className="about-visual">
-              <Image src="/commercial-architecture.webp" alt="" fill sizes="(max-width: 780px) 100vw, 40vw" />
-            </div>
-            <div className="section-heading about-copy">
-              <p className="eyebrow">About Canon Commercial</p>
-              <h2 id="about-title">Commercial banking.<br /><em>Closer to home.</em></h2>
-              <p>Our plan is to build on Amistad Bank’s Texas community banking roots and develop a commercial bank serving businesses in Houston and Del Rio.</p>
-              <ul className="priorities">
-                {priorities.map(({ icon: Icon, title, text }) => (
-                  <li key={title}>
-                    <span className="priority-icon"><Icon size={20} strokeWidth={1.7} aria-hidden="true" /></span>
-                    <div><h3>{title}</h3><p>{text}</p></div>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
         </section>
         <Newsroom />
