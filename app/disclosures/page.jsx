@@ -1,7 +1,8 @@
 import { SiteFooter, SiteHeader } from "../site-chrome";
 
 export const metadata = {
-  title: "Terms and Disclosures | Canon Commercial",
+  title: "Terms and Disclosures",
+  alternates: { canonical: "/disclosures/" },
   description: "Terms and disclosures for Cannon Commercial Holdings, Inc. investor presentation materials.",
 };
 

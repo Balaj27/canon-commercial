@@ -3,3 +3,7 @@ node_modules/
 out/
 .env*
 !.env.example
+email-worker/private/
+.wrangler/
+.dev.vars*
+!.dev.vars.example

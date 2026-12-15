@@ -1,12 +1,13 @@
 import Image from "next/image";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { companyName } from "./brand";
 import MobileNavigation from "./mobile-navigation";
 
 function Brand({ home }) {
   return (
-    <a href={home ? "#top" : "/"} className="brand" aria-label="Canon Commercial home">
-      <span className="brand-mark"><Image src="/canon-mark.png" width={51} height={47} alt="" /></span>
-      <span className="brand-type">Canon<span>Commercial</span></span>
+    <a href={home ? "#top" : "/"} className="brand" aria-label={`${companyName} Home`}>
+      <span className="brand-mark"><Image src="/cannon-mark.png" width={76} height={70} alt="" /></span>
+      <span className="brand-type">Cannon Commercial<span> Holdings, Inc.</span></span>
     </a>
   );
 }
@@ -51,7 +52,7 @@ export function SiteFooter({ home = false }) {
           <a className="back-to-top" href="#top" aria-label="Back to top"><ArrowUp size={19} aria-hidden="true" /></a>
         </div>
         <div className="footer-bottom">
-          <small>© {new Date().getFullYear()} Canon Commercial</small>
+          <small>© {new Date().getFullYear()} {companyName}</small>
           <a href="/disclosures/" aria-current={home ? undefined : "page"}>Terms &amp; Disclosures <ArrowUpRight size={13} aria-hidden="true" /></a>
         </div>
       </div>

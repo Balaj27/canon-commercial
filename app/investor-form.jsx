@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { companyName } from "./brand";
 
 const endpoint = process.env.NEXT_PUBLIC_INVESTOR_FORM_ENDPOINT;
 
@@ -18,6 +19,7 @@ export default function InvestorForm() {
   const [submitting, setSubmitting] = useState(false);
   const [notice, setNotice] = useState(null);
   const inFlight = useRef(false);
+  const pendingDelivery = useRef(null);
 
   useEffect(() => setReady(true), []);
 
@@ -43,14 +45,22 @@ export default function InvestorForm() {
     setSubmitting(true);
     setNotice(null);
     try {
+      if (pendingDelivery.current?.email !== payload.email) {
+        pendingDelivery.current = { email: payload.email, id: crypto.randomUUID() };
+      }
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, requestId: pendingDelivery.current.id }),
       });
+      if (response.status === 429) {
+        setNotice({ error: true, text: "Too many requests. Please wait a minute and try again." });
+        return;
+      }
       if (!response.ok) throw new Error("Submission failed");
       form.reset();
-      setNotice({ error: false, text: "Your request was submitted." });
+      pendingDelivery.current = null;
+      setNotice({ error: false, text: "Your investor materials are on their way. Check your inbox or spam folder." });
     } catch {
       setNotice({ error: true, text: "We couldn’t submit your request. Please try again." });
     } finally {
@@ -61,7 +71,7 @@ export default function InvestorForm() {
 
   return (
     <section className="investor-card" id="investor-access" aria-labelledby="investor-title">
-      <h2 id="investor-title" className="investor-heading">Cannon Commercial Investor Materials Access</h2>
+      <h2 id="investor-title" className="investor-heading"><span>{companyName}</span>{" "}Investor Materials Access</h2>
       <p className="form-intro">Complete the form below to request investor materials.</p>
 
       <form onSubmit={handleSubmit} method="post" aria-busy={submitting}>
