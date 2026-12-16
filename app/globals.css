@@ -43,7 +43,7 @@ h1, h2, h3, p { margin: 0; }
 .hero { position: relative; isolation: isolate; overflow: hidden; color: var(--white); background: #142d4b; }
 .hero-image { z-index: -3; object-fit: cover; object-position: center 58%; }
 .hero::before { content: ""; position: absolute; z-index: -2; inset: 0; background: linear-gradient(90deg, rgba(6, 18, 36, .84), rgba(9, 23, 42, .52) 46%, rgba(9, 23, 42, .19) 100%), linear-gradient(0deg, rgba(5, 16, 32, .42), transparent 65%); }
-.hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(365px, 450px); align-items: center; gap: clamp(36px, 6vw, 90px); min-height: 655px; padding-block: 50px; }
+.hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) clamp(450px, 41vw, 486px); align-items: center; gap: clamp(36px, 6vw, 90px); min-height: 655px; padding-block: 50px; }
 .hero-copy { padding-block: 20px; animation: arrive 750ms 80ms both; }
 .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
 .hero .eyebrow { color: var(--white); font-size: clamp(13px, 1.2vw, 16px); }
@@ -51,8 +51,8 @@ h1, h2, h3, p { margin: 0; }
 .hero h1 em { font-weight: 400; }
 .hero-description { max-width: 445px; color: #ebeef1; font-size: 16px; line-height: 1.7; }
 
-.investor-card { position: relative; padding: 29px 30px 30px; color: var(--ink); background: var(--white); border: 1px solid #ffffff9c; border-radius: 10px; box-shadow: 0 20px 60px #07172860; animation: arrive 820ms 160ms both; }
-.investor-card::before { content: ""; position: absolute; top: -1px; left: 30px; width: 62px; height: 3px; background: var(--accent); border-radius: 0 0 2px 2px; }
+.investor-card { --card-inset: 34px; position: relative; padding: 32px var(--card-inset); color: var(--ink); background: var(--white); border: 1px solid #ffffff9c; border-radius: 10px; box-shadow: 0 20px 60px #07172860; animation: arrive 820ms 160ms both; }
+.investor-card::before { content: ""; position: absolute; top: -1px; left: var(--card-inset); width: 62px; height: 3px; background: var(--accent); border-radius: 0 0 2px 2px; }
 .investor-heading { font: 400 clamp(29px, 2.4vw, 35px)/.99 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
 .investor-heading span { display: block; margin-bottom: 8px; color: var(--accent); font: 800 11px/1.45 var(--sans); letter-spacing: .035em; }
 .form-intro { margin: 12px 0 19px; font-size: 13px; color: var(--muted); }
@@ -60,7 +60,7 @@ h1, h2, h3, p { margin: 0; }
 .field { display: grid; align-content: start; gap: 5px; min-width: 0; }
 .field-wide { grid-column: 1 / -1; }
 .field label { font-size: 12px; font-weight: 800; }
-.field input { width: 100%; padding: 9px 11px; height: 41px; border: 1px solid #d9deda; border-radius: 5px; background: #f8f8f5; color: var(--ink); font-size: 13px; transition: border-color 180ms ease, background 180ms ease; }
+.field input { width: 100%; padding: 9px 11px; height: 44px; border: 1px solid #d9deda; border-radius: 5px; background: #f8f8f5; color: var(--ink); font-size: 13px; transition: border-color 180ms ease, background 180ms ease; }
 .field input::placeholder { color: #63707b; }
 .field input:focus { border-color: var(--accent); background: white; }
 .field input:focus-visible { outline-offset: 2px; }
@@ -135,13 +135,12 @@ fieldset:disabled .submit-button { opacity: .68; cursor: default; }
 .priorities h3 { font-size: 14px; font-weight: 800; }
 .priorities p { margin-top: 2px; color: var(--muted); font-size: 13px; }
 
-.newsroom-inner { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.6fr); gap: clamp(26px, 5vw, 72px); align-items: start; }
-.newsroom h2 { font-size: clamp(54px, 6.5vw, 90px); }
-.notice { padding: clamp(20px, 3.5vw, 42px); border: 1px solid var(--rule); border-radius: 7px; background: var(--white); }
+.newsroom { padding-bottom: clamp(56px, 7vw, 94px); }
+.notice { max-width: 830px; padding: clamp(20px, 3.5vw, 42px); border: 1px solid var(--rule); border-radius: 7px; background: var(--white); }
 .notice-header { border-bottom: 1px solid var(--rule); padding-bottom: 19px; }
 .notice-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 16px; margin-bottom: 13px; color: var(--accent); }
 .notice-meta time { color: var(--muted); font-size: 12px; }
-.notice h3 { max-width: 23ch; font: 400 clamp(31px, 3.5vw, 48px)/1 var(--serif); text-wrap: balance; }
+.notice h2 { max-width: 23ch; font: 400 clamp(31px, 3.5vw, 48px)/1 var(--serif); text-wrap: balance; }
 .notice p { margin-top: 16px; color: var(--muted); font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
 .notice-footer { margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--rule); }
 .notice-footer a { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 750; text-underline-offset: 4px; }
@@ -175,20 +174,20 @@ fieldset:disabled .submit-button { opacity: .68; cursor: default; }
 
 @media (max-width: 1020px) {
   .container { width: calc(100% - 64px); }
-  .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(340px, 41%); gap: 30px; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(340px, 43%); gap: 30px; }
   .hero h1 { font-size: clamp(60px, 8.7vw, 89px); }
-  .investor-card { padding-inline: 24px; }
+  .investor-card { --card-inset: 26px; }
 }
 
 @media (max-width: 780px) {
   .container { width: calc(100% - 48px); }
-  .hero-inner, .about-inner, .newsroom-inner { grid-template-columns: minmax(0, 1fr); }
+  .hero-inner, .about-inner { grid-template-columns: minmax(0, 1fr); }
   .hero-inner { gap: 27px; padding-block: 52px 37px; }
   .hero-image { object-position: 50% 30%; }
   .hero::before { background: linear-gradient(180deg, #0b1a2cbf, #0b1a2c70 48%, #0b1a2cda); }
   .hero-copy { padding: 0; }
   .hero h1 { font-size: clamp(61px, 12vw, 93px); }
-  .investor-card { width: 100%; max-width: 530px; }
+  .investor-card { justify-self: center; width: 100%; max-width: 560px; }
   .leadership-heading { display: grid; gap: 15px; }
   .about-figure { order: 1; }
   .about-visual { min-height: 0; aspect-ratio: 1.55; }
@@ -282,8 +281,7 @@ fieldset:disabled .submit-button { opacity: .68; cursor: default; }
   .hero-inner { padding-block: 39px 25px; }
   .hero h1 { margin-block: 19px; font-size: clamp(55px, 12.7vw, 68px); }
   .hero-description { font-size: 14px; }
-  .investor-card { padding: 23px 18px; }
-  .investor-card::before { left: 18px; }
+  .investor-card { --card-inset: 18px; padding-block: 25px; }
   .form-fields { gap: 12px 9px; }
   .field input { font-size: 16px; }
   .location-inner { gap: 11px; }
