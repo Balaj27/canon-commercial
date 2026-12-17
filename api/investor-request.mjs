@@ -2,7 +2,7 @@ import { Buffer } from "node:buffer";
 import { submit } from "../email-worker/submit.mjs";
 
 const productionOrigins = [
-  "https://canon-commercial.vercel.app",
+  "https://cannon-commercial.vercel.app",
   "https://cannon-commercial.com",
   "https://www.cannon-commercial.com",
 ].join(",");
