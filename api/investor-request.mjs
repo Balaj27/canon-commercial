@@ -31,12 +31,16 @@ function rateLimiter(maxRequests) {
 const ipLimit = rateLimiter(8);
 const recipientLimit = rateLimiter(3);
 
+class AttachmentError extends Error {}
+
 async function loadAttachment() {
   const token = process.env.BLOB_READ_WRITE_TOKEN;
-  const attachmentUrl = new URL(process.env.INVESTOR_PDF_BLOB_URL);
-  if (!token || attachmentUrl.protocol !== "https:" || !attachmentUrl.hostname.endsWith(".private.blob.vercel-storage.com")
+  const configuredUrl = process.env.INVESTOR_PDF_BLOB_URL ?? "";
+  const attachmentUrl = URL.canParse(configuredUrl) ? new URL(configuredUrl) : null;
+  if (!token) throw new AttachmentError("BLOB_READ_WRITE_TOKEN is missing.");
+  if (attachmentUrl?.protocol !== "https:" || !attachmentUrl.hostname.endsWith(".private.blob.vercel-storage.com")
     || attachmentUrl.username || attachmentUrl.password || attachmentUrl.port) {
-    throw new Error("A private Vercel Blob URL and token are required.");
+    throw new AttachmentError("INVESTOR_PDF_BLOB_URL must be a private Vercel Blob URL.");
   }
 
   const result = await fetch(attachmentUrl, {
@@ -44,11 +48,11 @@ async function loadAttachment() {
     redirect: "error",
     signal: AbortSignal.timeout(8_000),
   });
-  if (!result.ok) throw new Error("Unable to read the investor PDF.");
+  if (!result.ok) throw new AttachmentError(`Private Blob returned HTTP ${result.status}.`);
 
   const pdf = Buffer.from(await result.arrayBuffer());
   if (pdf.subarray(0, 5).toString("ascii") !== "%PDF-") {
-    throw new Error("The attachment must be a PDF.");
+    throw new AttachmentError("The private Blob contents are not a PDF.");
   }
   return pdf.toString("base64");
 }
@@ -69,5 +73,12 @@ export function createInvestorRequestHandler(getAttachment) {
 }
 
 export default {
-  fetch: createInvestorRequestHandler(loadAttachment),
+  fetch: createInvestorRequestHandler(async () => {
+    try {
+      return await loadAttachment();
+    } catch (error) {
+      console.error("Investor PDF unavailable", error instanceof AttachmentError ? error.message : "Private Blob request failed.");
+      return null;
+    }
+  }),
 };

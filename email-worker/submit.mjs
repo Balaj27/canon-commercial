@@ -82,6 +82,7 @@ export async function submit(request, env, getAttachment, { path = "/investor-re
     }
 
     const attachment = await getAttachment();
+    if (!attachment) return reply(503, "Email delivery is unavailable.");
     const result = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -107,7 +108,9 @@ export async function submit(request, env, getAttachment, { path = "/investor-re
     });
 
     if (!result.ok) {
-      console.error("Resend rejected an investor email", result.status);
+      const failure = await result.json().catch(() => null);
+      const code = typeof failure?.name === "string" && /^[a-z_]{1,60}$/.test(failure.name) ? failure.name : undefined;
+      console.error("Resend rejected an investor email", { status: result.status, code });
       return reply(502, "Email delivery is temporarily unavailable.");
     }
     return reply(200);
