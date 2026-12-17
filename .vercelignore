@@ -1,3 +1,4 @@
 email-worker/private/
+.next-email/
 .env*
 .dev.vars*

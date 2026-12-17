@@ -53,17 +53,21 @@ async function loadAttachment() {
   return pdf.toString("base64");
 }
 
-export default {
-  fetch(request) {
+export function createInvestorRequestHandler(getAttachment) {
+  return (request) => {
     return submit(request, {
       ALLOWED_ORIGINS: process.env.ALLOWED_ORIGINS || productionOrigins,
       RESEND_API_KEY: process.env.RESEND_API_KEY,
       RESEND_FROM: process.env.RESEND_FROM || sender,
       IP_LIMIT: ipLimit,
       RECIPIENT_LIMIT: recipientLimit,
-    }, loadAttachment, {
+    }, getAttachment, {
       path: "/api/investor-request",
       ipHeader: "x-vercel-forwarded-for",
     });
-  },
+  };
+}
+
+export default {
+  fetch: createInvestorRequestHandler(loadAttachment),
 };

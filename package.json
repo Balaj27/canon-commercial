@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:email": "node --env-file=.env.local scripts/dev-email.mjs",
     "build": "next build",
     "preview": "serve out"
   },

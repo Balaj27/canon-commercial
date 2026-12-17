@@ -15,6 +15,17 @@ Open `http://localhost:3000`. Run `npm run build` to export the site to `out/`. 
 
 The website stays static. On Vercel, the form calls `/api/investor-request`. The function validates acceptance of the Terms & Disclosures and sends the PDF to the email address entered on the form. It applies per-instance limits by IP and recipient and uses Resend’s idempotency key to avoid duplicate emails on retry.
 
+### Local email testing
+
+Run `npm run dev:email` and open the local site printed by Next.js. The website uses port 3000 by default or the `LOCAL_WEB_PORT` value in `.env.local`. The loopback-only email endpoint uses an available port automatically. Submit the form with an inbox you control to receive the PDF.
+
+The command reads `.env.local` for the Resend API key and configures the frontend to use the local endpoint. It attaches the PDF from `email-worker/private/investor-summary.bin`. For a fresh checkout, copy the supplied PDF to that path and set the following values in an ignored `.env.local` before starting.
+
+```dotenv
+LOCAL_WEB_PORT=3002
+RESEND_API_KEY=
+```
+
 ### Vercel production
 
 1. In the Vercel project for `canon-commercial.vercel.app`, create and connect a **private** Blob store. Enable the read-write token for the project and upload the supplied PDF to that private store. The function reads it directly from storage and leaves it out of the public static export.
