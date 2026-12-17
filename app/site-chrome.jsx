@@ -6,8 +6,7 @@ import MobileNavigation from "./mobile-navigation";
 function Brand({ home }) {
   return (
     <a href={home ? "#top" : "/"} className="brand" aria-label={`${companyName} Home`}>
-      <span className="brand-mark"><Image src="/cannon-mark.png" width={76} height={70} alt="" /></span>
-      <span className="brand-type">Cannon Commercial<span> Holdings, Inc.</span></span>
+      <Image src="/cannon-wordmark.png" width={925} height={316} alt="" />
     </a>
   );
 }

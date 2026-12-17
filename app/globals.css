@@ -27,12 +27,10 @@ h1, h2, h3, p { margin: 0; }
 .skip-link { position: absolute; top: 8px; left: 8px; z-index: 5; padding: 10px 16px; background: white; transform: translateY(-160%); }
 .skip-link:focus { transform: translateY(0); }
 .site-header { background: var(--white); }
-.header-inner { min-height: 81px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
-.brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; flex-shrink: 0; }
-.brand-mark { height: 70px; width: 76px; display: grid; place-items: center; flex-shrink: 0; }
-.brand-mark img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
-.brand-type { display: grid; font: 400 clamp(30px, 3.3vw, 44px)/.88 var(--serif); letter-spacing: -.025em; }
-.brand-type span { margin-block-start: 8px; margin-inline-start: .3em; font: 650 clamp(10px, 1.1vw, 13px)/1.2 var(--sans); letter-spacing: .035em; }
+.header-inner { min-height: 81px; padding-block: 6px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.brand { position: relative; display: block; width: clamp(210px, 24vw, 285px); flex-shrink: 0; }
+.site-header .brand { width: clamp(145px, 20vw, 205px); }
+.brand img { display: block; width: 100%; height: auto; }
 .site-header nav, .site-footer nav { display: flex; align-items: center; gap: clamp(20px, 3vw, 43px); }
 .site-header nav a, .site-footer nav a { font-size: 13px; font-weight: 750; text-decoration: none; transition: color 180ms ease; }
 .site-header nav a:hover { color: var(--accent); }
@@ -150,7 +148,17 @@ fieldset:disabled .submit-button { opacity: .68; cursor: default; }
 .site-footer { background: var(--deep); color: #f7f5ee; }
 .footer-main, .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .footer-main { padding-block: 37px; }
-.site-footer .brand-mark img { filter: grayscale(1) invert(1) contrast(1.15); mix-blend-mode: screen; }
+/* The supplied transparent artwork has a clear gap between the emblem and the black text. */
+.site-footer .brand img { clip-path: inset(0 61% 0 0); }
+.site-footer .brand::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/cannon-wordmark.png") center / contain no-repeat;
+  clip-path: inset(0 0 0 39%);
+  filter: invert(1);
+  pointer-events: none;
+}
 .site-footer nav a, .footer-bottom a { display: inline-flex; align-items: center; gap: 5px; }
 .site-footer nav a:hover, .footer-bottom a:hover { color: var(--accent-on-dark); }
 .back-to-top { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #ffffff66; border-radius: 50%; transition: background 200ms ease, transform 200ms ease; }
@@ -195,9 +203,7 @@ fieldset:disabled .submit-button { opacity: .68; cursor: default; }
 @media (max-width: 740px) {
   .site-header { position: relative; z-index: 2; }
   .header-inner { position: relative; gap: 12px; min-height: 68px; }
-  .brand { gap: 8px; min-height: 48px; }
-  .brand-mark { width: clamp(48px, 11vw, 64px); height: auto; }
-  .brand-type { font-size: clamp(21px, 5.2vw, 34px); }
+  .brand { width: clamp(168px, 52vw, 248px); }
   .header-inner > nav { display: none; }
   .mobile-menu { display: block; }
   .mobile-menu-toggle {
