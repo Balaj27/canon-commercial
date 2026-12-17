@@ -86,7 +86,6 @@ export default function Home() {
           <div className="container">
             <div className="section-heading leadership-heading">
               <h2 id="leadership-title">Built by <em>bankers.</em></h2>
-              <p>Chip Voss and Jimmy Echols have worked together since 2013.</p>
             </div>
             <div className="executive-grid">
               {executives.map((person) => (

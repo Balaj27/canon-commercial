@@ -32,7 +32,7 @@ h1, h2, h3, p { margin: 0; }
 .brand-mark { height: 70px; width: 76px; display: grid; place-items: center; flex-shrink: 0; }
 .brand-mark img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
 .brand-type { display: grid; font: 400 clamp(30px, 3.3vw, 44px)/.88 var(--serif); letter-spacing: -.025em; }
-.brand-type span { margin-top: 7px; font: 800 10px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.brand-type span { margin-block-start: 8px; margin-inline-start: .3em; font: 650 clamp(10px, 1.1vw, 13px)/1.2 var(--sans); letter-spacing: .035em; }
 .site-header nav, .site-footer nav { display: flex; align-items: center; gap: clamp(20px, 3vw, 43px); }
 .site-header nav a, .site-footer nav a { font-size: 13px; font-weight: 750; text-decoration: none; transition: color 180ms ease; }
 .site-header nav a:hover { color: var(--accent); }
@@ -87,7 +87,7 @@ fieldset:disabled .submit-button { opacity: .68; cursor: default; }
 .section-heading h2 { font: 400 clamp(59px, 7vw, 96px)/.88 var(--serif); letter-spacing: -.026em; }
 .hero h1 em, .section-heading h2 em { color: var(--accent); }
 .section-heading > p { max-width: 370px; color: var(--muted); font-size: 15px; line-height: 1.75; }
-.leadership-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 34px; }
+.leadership-heading { margin-bottom: 34px; }
 .executive-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .executive-card { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; padding: 30px; overflow: hidden; background: #fffefa; border: 1px solid var(--rule); border-radius: 7px; transition: border-color 240ms ease, box-shadow 240ms ease; }
 .executive-card:hover { border-color: #bac6cd; box-shadow: 0 10px 25px #192c3f0b; }
@@ -188,7 +188,6 @@ fieldset:disabled .submit-button { opacity: .68; cursor: default; }
   .hero-copy { padding: 0; }
   .hero h1 { font-size: clamp(61px, 12vw, 93px); }
   .investor-card { justify-self: center; width: 100%; max-width: 560px; }
-  .leadership-heading { display: grid; gap: 15px; }
   .about-figure { order: 1; }
   .about-visual { min-height: 0; aspect-ratio: 1.55; }
 }
@@ -199,7 +198,6 @@ fieldset:disabled .submit-button { opacity: .68; cursor: default; }
   .brand { gap: 8px; min-height: 48px; }
   .brand-mark { width: clamp(48px, 11vw, 64px); height: auto; }
   .brand-type { font-size: clamp(21px, 5.2vw, 34px); }
-  .brand-type span { font-size: 8px; }
   .header-inner > nav { display: none; }
   .mobile-menu { display: block; }
   .mobile-menu-toggle {

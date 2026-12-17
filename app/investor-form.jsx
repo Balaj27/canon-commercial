@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { companyName } from "./brand";
 
-const endpoint = process.env.NEXT_PUBLIC_INVESTOR_FORM_ENDPOINT;
+const endpoint = process.env.NEXT_PUBLIC_INVESTOR_FORM_ENDPOINT || "/api/investor-request";
 
 function formatPhone(value) {
   const entered = value.replace(/\D/g, "");
@@ -26,11 +26,6 @@ export default function InvestorForm() {
   async function handleSubmit(event) {
     event.preventDefault();
     if (inFlight.current) return;
-    if (!endpoint) {
-      setNotice({ error: true, text: "Online requests are currently unavailable." });
-      return;
-    }
-
     const form = event.currentTarget;
     const values = Object.fromEntries(new FormData(form));
     const payload = {
@@ -55,6 +50,10 @@ export default function InvestorForm() {
       });
       if (response.status === 429) {
         setNotice({ error: true, text: "Too many requests. Please wait a minute and try again." });
+        return;
+      }
+      if (response.status === 404 || response.status === 503) {
+        setNotice({ error: true, text: "Online requests are currently unavailable." });
         return;
       }
       if (!response.ok) throw new Error("Submission failed");

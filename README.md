@@ -13,7 +13,19 @@ Open `http://localhost:3000`. Run `npm run build` to export the site to `out/`. 
 
 ## Investor emails with Resend
 
-The website stays static. The [email Worker](email-worker/) validates the form and sends the PDF attachment to the submitted address. It requires acceptance of the Terms & Disclosures, applies per-IP and per-recipient rate limits, and uses Resend’s idempotency key to avoid duplicate emails when a visitor retries a submission. It sends no separate email to the team and does not save the phone number or other form data to a database.
+The website stays static. On Vercel, the form calls `/api/investor-request`. The function validates acceptance of the Terms & Disclosures and sends the PDF to the email address entered on the form. It applies per-instance limits by IP and recipient and uses Resend’s idempotency key to avoid duplicate emails on retry.
+
+### Vercel production
+
+1. In the Vercel project for `canon-commercial.vercel.app`, create and connect a **private** Blob store. Enable the read-write token for the project and upload the supplied PDF to that private store. The function reads it directly from storage and leaves it out of the public static export.
+2. Set the project’s Production variables `INVESTOR_PDF_BLOB_URL` to the private Blob URL and `RESEND_API_KEY` to the sending key. Confirm the connected store sets `BLOB_READ_WRITE_TOKEN`. The sender defaults to `investors@cannon-commercial.com`. Set `RESEND_FROM` to choose a different address on the verified domain.
+3. Clear any `NEXT_PUBLIC_INVESTOR_FORM_ENDPOINT` left over from an earlier deployment and redeploy. Submit the form using an inbox you control and check that the email contains the PDF. A successful form response confirms Resend accepted the message.
+
+The function accepts requests from `https://canon-commercial.vercel.app`, `https://cannon-commercial.com`, and `https://www.cannon-commercial.com`. Set `ALLOWED_ORIGINS` to a comma-separated list when testing from a different deployment.
+
+### Cloudflare Worker alternative
+
+The [email Worker](email-worker/) is available for static hosts that lack a Vercel Function. It sends no separate email to the team and does not save form data to a database.
 
 1. [Verify a sending domain in Resend](https://resend.com/docs/dashboard/domains/introduction) and create a sending-only API key for that domain. Choose a sender such as `Cannon Commercial Investor Relations <investors@your-verified-domain.com>`.
 2. Confirm the supplied PDF is at `email-worker/private/investor-summary.bin`. This is the unchanged PDF with a binary module extension for Wrangler. The file is excluded from Git and the static website. Supply it separately when deploying from a fresh checkout or CI.
@@ -30,7 +42,7 @@ The website stays static. The [email Worker](email-worker/) validates the form a
 4. Copy `.env.example` to `.env.local` for local builds, or set `NEXT_PUBLIC_INVESTOR_FORM_ENDPOINT` in the site's deployment environment. Use the Worker HTTPS URL followed by `/investor-request`, then rebuild and publish `out/`. Keep the Resend key in the Worker only.
 5. Submit a request with an inbox you control. Check for the attached PDF and confirm delivery status in the Resend dashboard. Resend accepting a request confirms it queued the email. The recipient can still see a delivery delay, a bounce, or spam filtering.
 
-With no endpoint configured, the form reports that online requests are unavailable after validation. The PDF is delivered to the email address entered on the form. An emailed attachment can be forwarded by its recipient.
+On a static-only preview, the form reports that online requests are unavailable until a backend is configured.
 
 ## Photography
 

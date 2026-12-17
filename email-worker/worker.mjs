@@ -6,6 +6,6 @@ const attachment = Buffer.from(pdf).toString("base64");
 
 export default {
   fetch(request, env) {
-    return submit(request, env, attachment);
+    return submit(request, env, () => attachment);
   },
 };

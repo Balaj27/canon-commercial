@@ -36,7 +36,7 @@ function validSubmission(data) {
     && typeof data.requestId === "string" && UUID.test(data.requestId);
 }
 
-export async function submit(request, env, attachment) {
+export async function submit(request, env, getAttachment, { path = "/investor-request", ipHeader = "CF-Connecting-IP" } = {}) {
   const headers = new Headers({ "Cache-Control": "no-store", Vary: "Origin" });
   const origin = request.headers.get("Origin");
   const allowedOrigins = env.ALLOWED_ORIGINS?.split(",").map((value) => value.trim());
@@ -48,7 +48,7 @@ export async function submit(request, env, attachment) {
     return Response.json(error ? { error } : { ok: true }, { status, headers });
   }
 
-  if (new URL(request.url).pathname !== "/investor-request") return reply(404, "Not found.");
+  if (new URL(request.url).pathname.replace(/\/$/, "") !== path) return reply(404, "Not found.");
   if (!headers.has("Access-Control-Allow-Origin")) return reply(403, "Origin not allowed.");
   if (request.method === "OPTIONS") {
     headers.set("Access-Control-Allow-Methods", "POST, OPTIONS");
@@ -66,7 +66,7 @@ export async function submit(request, env, attachment) {
   }
 
   try {
-    const ip = request.headers.get("CF-Connecting-IP");
+    const ip = request.headers.get(ipHeader);
     if (!ip || !(await env.IP_LIMIT.limit({ key: ip })).success) {
       return reply(429, "Too many requests.");
     }
@@ -81,6 +81,7 @@ export async function submit(request, env, attachment) {
       return reply(429, "Too many requests.");
     }
 
+    const attachment = await getAttachment();
     const result = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
