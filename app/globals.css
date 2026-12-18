@@ -163,8 +163,21 @@ fieldset:disabled .submit-button { opacity: .68; cursor: default; }
 .site-footer nav a:hover, .footer-bottom a:hover { color: var(--accent-on-dark); }
 .back-to-top { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #ffffff66; border-radius: 50%; transition: background 200ms ease, transform 200ms ease; }
 .back-to-top:hover { transform: translateY(-3px); background: #ffffff23; }
-.footer-bottom { border-top: 1px solid #ffffff2b; padding-block: 17px; color: #c0cbd3; }
+.footer-bottom { flex-wrap: wrap; border-top: 1px solid #ffffff2b; padding-block: 17px; color: #c0cbd3; }
 .footer-bottom a, .footer-bottom small { font-size: 11px; text-decoration: none; }
+.footer-credit { display: inline-flex; align-items: center; gap: 8px; }
+.footer-credit a { position: relative; padding-block: 6px; }
+/* The artwork has a transparent gap between the blue mark and the dark wordmark. */
+.footer-credit img { display: block; width: 94px; height: auto; clip-path: inset(0 77% 0 0); }
+.footer-credit a::after {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  background: url("/primedesk-logo.webp") center / contain no-repeat;
+  clip-path: inset(0 0 0 23%);
+  filter: brightness(0) invert(1);
+  pointer-events: none;
+}
 
 .disclosures-width { max-width: 790px; }
 .disclosures-heading { background: var(--deep); color: var(--white); padding-block: clamp(48px, 7vw, 94px); }
@@ -282,6 +295,8 @@ fieldset:disabled .submit-button { opacity: .68; cursor: default; }
 
 @media (max-width: 530px) {
   .container { width: calc(100% - 36px); }
+  .footer-bottom { row-gap: 12px; }
+  .footer-credit { flex-basis: 100%; }
   .hero-inner { padding-block: 39px 25px; }
   .hero h1 { margin-block: 19px; font-size: clamp(55px, 12.7vw, 68px); }
   .hero-description { font-size: 14px; }

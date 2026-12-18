@@ -53,6 +53,12 @@ export function SiteFooter({ home = false }) {
         <div className="footer-bottom">
           <small>© {new Date().getFullYear()} {companyName}</small>
           <a href="/disclosures/" aria-current={home ? undefined : "page"}>Terms &amp; Disclosures <ArrowUpRight size={13} aria-hidden="true" /></a>
+          <small className="footer-credit">
+            Built by
+            <a href="https://primedeskgroup.com" target="_blank" rel="noopener noreferrer">
+              <Image src="/primedesk-logo.webp" width={300} height={59} alt="PrimeDesk (opens in a new tab)" />
+            </a>
+          </small>
         </div>
       </div>
     </footer>
