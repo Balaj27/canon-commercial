@@ -182,7 +182,6 @@ fieldset:disabled .submit-button { opacity: .68; cursor: default; }
 .disclosures-width { max-width: 790px; }
 .disclosures-heading { background: var(--deep); color: var(--white); padding-block: clamp(48px, 7vw, 94px); }
 .disclosures-heading h1 { font: 400 clamp(52px, 8vw, 94px)/.94 var(--serif); letter-spacing: -.028em; text-wrap: balance; }
-.disclosures-heading h1::before { content: ""; display: block; width: 31px; height: 2px; margin-bottom: 17px; background: var(--accent-on-dark); }
 .disclosures-copy { display: grid; gap: 22px; padding-block: clamp(39px, 6vw, 76px); line-height: 1.8; }
 
 @keyframes arrive { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
