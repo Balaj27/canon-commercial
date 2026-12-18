@@ -6,7 +6,7 @@ const productionOrigins = [
   "https://cannon-commercial.com",
   "https://www.cannon-commercial.com",
 ].join(",");
-const sender = "Cannon Commercial Investor Relations <investors@cannon-commercial.com>";
+const sender = "Cannon Commercial Investor Relations <info@cannon-commercial.com>";
 
 // These counters are scoped to the current function instance.
 function rateLimiter(maxRequests) {

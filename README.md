@@ -29,7 +29,7 @@ RESEND_API_KEY=
 ### Vercel production
 
 1. In the Vercel project for `cannon-commercial.vercel.app`, create and connect a **private** Blob store. Enable the read-write token for the project and upload the supplied PDF to that private store. The function reads it directly from storage and leaves it out of the public static export.
-2. Set the project’s Production variables `INVESTOR_PDF_BLOB_URL` to the private Blob URL and `RESEND_API_KEY` to the sending key. Confirm the connected store sets `BLOB_READ_WRITE_TOKEN`. The sender defaults to `investors@cannon-commercial.com`. Set `RESEND_FROM` to choose a different address on the verified domain.
+2. Set the project’s Production variables `INVESTOR_PDF_BLOB_URL` to the private Blob URL and `RESEND_API_KEY` to the sending key. Confirm the connected store sets `BLOB_READ_WRITE_TOKEN`. The sender defaults to `info@cannon-commercial.com`. Set `RESEND_FROM` to choose a different address on the verified domain.
 3. Clear any `NEXT_PUBLIC_INVESTOR_FORM_ENDPOINT` left over from an earlier deployment and redeploy. Submit the form using an inbox you control and check that the email contains the PDF. A successful form response confirms Resend accepted the message.
 
 The function accepts requests from `https://cannon-commercial.vercel.app`, `https://cannon-commercial.com`, and `https://www.cannon-commercial.com`. Set `ALLOWED_ORIGINS` to a comma-separated list when testing from a different deployment.
