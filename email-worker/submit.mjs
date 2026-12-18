@@ -1,3 +1,5 @@
+import { investorEmail } from "./investor-email.mjs";
+
 const MAX_BODY_BYTES = 4096;
 const PHONE = /^\([0-9]{3}\) [0-9]{3}-[0-9]{4}$/;
 const EMAIL = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i;
@@ -36,7 +38,7 @@ function validSubmission(data) {
     && typeof data.requestId === "string" && UUID.test(data.requestId);
 }
 
-export async function submit(request, env, getAttachment, { path = "/investor-request", ipHeader = "CF-Connecting-IP" } = {}) {
+export async function submit(request, env, getMaterials, { path = "/investor-request", ipHeader = "CF-Connecting-IP" } = {}) {
   const headers = new Headers({ "Cache-Control": "no-store", Vary: "Origin" });
   const origin = request.headers.get("Origin");
   const allowedOrigins = env.ALLOWED_ORIGINS?.split(",").map((value) => value.trim());
@@ -81,8 +83,8 @@ export async function submit(request, env, getAttachment, { path = "/investor-re
       return reply(429, "Too many requests.");
     }
 
-    const attachment = await getAttachment();
-    if (!attachment) return reply(503, "Email delivery is unavailable.");
+    const materials = await getMaterials();
+    if (!materials?.summary || !materials.memorandum || !materials.logo) return reply(503, "Email delivery is unavailable.");
     const result = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -94,16 +96,7 @@ export async function submit(request, env, getAttachment, { path = "/investor-re
       body: JSON.stringify({
         from: env.RESEND_FROM,
         to: [data.email],
-        subject: "Cannon Commercial Holdings, Inc. | Investor materials",
-        text: [
-          "Thank you for requesting investor materials from Cannon Commercial Holdings, Inc.",
-          "The investor summary you requested is attached.",
-          "Cannon Commercial Holdings, Inc.",
-        ].join("\n\n"),
-        attachments: [{
-          filename: "Cannon Commercial Holdings, Inc. - Investor Summary.pdf",
-          content: attachment,
-        }],
+        ...investorEmail(env, materials),
       }),
     });
 

@@ -8,19 +8,22 @@ import { createInvestorRequestHandler } from "../api/investor-request.mjs";
 
 const require = createRequire(import.meta.url);
 const webPort = Number(process.env.LOCAL_WEB_PORT || 3000);
-const pdfPath = new URL("../email-worker/private/investor-summary.bin", import.meta.url);
-const attachment = await readFile(pdfPath);
+const [summary, memorandum, logo] = await Promise.all([
+  readFile(new URL("../email-worker/private/investor-executive-summary.bin", import.meta.url)),
+  readFile(new URL("../email-worker/private/private-placement-memorandum.bin", import.meta.url)),
+  readFile(new URL("../email-worker/email-logo.bin", import.meta.url)),
+]);
 
 if (!Number.isInteger(webPort) || webPort < 1 || webPort > 65_535) {
   throw new Error("LOCAL_WEB_PORT must be a valid TCP port.");
 }
-if (!process.env.RESEND_API_KEY || attachment.subarray(0, 5).toString("ascii") !== "%PDF-") {
-  throw new Error("Local email testing requires a Resend API key and the investor PDF.");
+if (!process.env.RESEND_API_KEY || [summary, memorandum].some((pdf) => pdf.subarray(0, 5).toString("ascii") !== "%PDF-")) {
+  throw new Error("Local email testing requires a Resend API key and both investor PDFs.");
 }
 
 process.env.ALLOWED_ORIGINS ||= `http://localhost:${webPort},http://127.0.0.1:${webPort}`;
-const attachmentBase64 = attachment.toString("base64");
-const handleRequest = createInvestorRequestHandler(() => attachmentBase64);
+const materials = { summary: summary.toString("base64"), memorandum: memorandum.toString("base64"), logo: logo.toString("base64") };
+const handleRequest = createInvestorRequestHandler(() => materials);
 const server = createServer(async (incoming, outgoing) => {
   try {
     const headers = new Headers(incoming.headers);
