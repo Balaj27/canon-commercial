@@ -78,6 +78,8 @@ fieldset:disabled .submit-button { opacity: .68; cursor: default; }
 .form-success { margin-top: 22px; padding: clamp(16px, 3vw, 28px); border: 1px solid var(--rule); border-radius: 7px; background: var(--paper); overflow-wrap: anywhere; }
 .form-success-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 15px; border-radius: 50%; background: var(--ink); color: var(--white); }
 .form-success p { margin-top: 12px; color: var(--muted); font-size: 14px; }
+.form-success p a, .form-success p strong { white-space: nowrap; }
+.form-success p strong { display: inline-block; max-inline-size: 100%; overflow-x: auto; vertical-align: bottom; }
 .form-contact a, .form-success a, .form-restart { font-weight: 800; color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .form-restart { min-height: 44px; margin-top: 8px; padding: 0; border: 0; background: transparent; font-size: 13px; text-align: left; }
 

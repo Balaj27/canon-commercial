@@ -88,7 +88,7 @@ export default function InvestorForm() {
       {sent ? (
         <div className="form-success" role="region" aria-labelledby="investor-thanks-title" aria-describedby="investor-thanks-copy" tabIndex={-1} ref={thanksRef}>
           <span className="form-success-icon"><Check size={24} aria-hidden="true" /></span>
-          <h3 id="investor-thanks-title" className="investor-heading">Thank you, {sent.firstName}.</h3>
+          <h3 id="investor-thanks-title" className="investor-heading">Thank you, {sent.firstName.replace(/^./u, (letter) => letter.toUpperCase())}.</h3>
           <p id="investor-thanks-copy">
             Your investor materials are on their way to <strong>{sent.email}</strong>. If you don’t see them in a few minutes, please check your Spam or Promotions folder. You can also reach us at <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
           </p>
