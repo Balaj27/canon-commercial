@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
-import { companyName } from "./brand";
+import { companyName, contactEmail } from "./brand";
 import MobileNavigation from "./mobile-navigation";
 
 function Brand({ home }) {
@@ -49,6 +49,11 @@ export function SiteFooter({ home = false }) {
           <Brand home={home} />
           <Navigation home={home} footer />
           <a className="back-to-top" href="#top" aria-label="Back to top"><ArrowUp size={19} aria-hidden="true" /></a>
+        </div>
+        <div className="footer-contact">
+          <span>Houston, Texas</span>
+          <span>Del Rio, Texas</span>
+          <span>Contact: <a href={`mailto:${contactEmail}`}>{contactEmail}</a></span>
         </div>
         <div className="footer-bottom">
           <small>© {new Date().getFullYear()} {companyName}</small>
